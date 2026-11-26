@@ -51,3 +51,26 @@ def initial(x, L=8e6):
 
 def spurious_initial(x, L=8e6):
 	return None
+
+def l2_error(initial, final):
+
+	l2_norm = np.sum((initial - final)**2)
+	const = np.sum(final**2)
+
+	return np.sqrt(l2_norm / const)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
