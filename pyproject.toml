@@ -7,7 +7,9 @@ authors = [
     { name = "Jack Zanker", email = "zankerjack1@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "numpy>=2.5.5",
+]
 
 [project.scripts]
 assignment-2 = "assignment_2:main"

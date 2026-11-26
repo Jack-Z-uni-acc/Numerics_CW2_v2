@@ -1,0 +1,53 @@
+import numpy as np
+
+def colocated_step(u, h, g=10, H=1e4, dt=6, dx=2e5):
+
+	def h_step(u, h, H, dt, dx):
+		h_new = h - (H * dt) * (np.roll(u, -1) - np.roll(u, 1)) / (2 * dx)
+		return h_new
+
+	def u_step(u, h_new, g, dt, dx):
+		u_new = u - (g * dt) * (np.roll(h_new, -1) - np.roll(h_new, 1)) / (2 * dx)
+		return u_new
+
+	h_new = h_step(u, h, H, dt, dx)
+	u_new = u_step(u, h_new, g, dt, dx)
+
+	return h_new, u_new
+
+def staggered_step(u, h, g=10, H=1e4, dt=6, dx=2e5):
+
+	def h_step(u, h, H, dt, dx):
+		h_new = h - (H * dt) * (u - np.roll(u, 1)) / dx
+		return h_new
+
+	def u_step(u, h_new, g, dt, dx):
+		u_new = u - (g * dt) * (np.roll(h_new, -1) - h_new) / dx
+		return u_new
+
+	h_new = h_step(u, h, H, dt, dx)
+	u_new = u_step(u, h_new, g, dt, dx)
+
+	return h_new, u_new
+
+def make_grid(type, L=8e6, dx=2e5):
+
+	h_grid = np.linspace(0, L, int(np.floor(L / dx)))
+
+	if type == 'colocated':
+		u_grid = np.linspace(0, L, int(np.floor(L / dx)))
+
+	elif type == 'staggered':
+		u_grid = np.linspace(dx / 2, L + dx / 2, int(np.floor(L / dx)))
+
+	return u_grid, h_grid
+
+def initial(x, L=8e6):
+
+	domain = lambda x: (x > L / 3) & (x < 2 * L / 3)
+	argument = lambda x: (1 - np.cos(6 * np.pi * (x - L / 3) / L)) / 2
+
+	return domain(x) * argument(x)
+
+def spurious_initial(x, L=8e6):
+	return None
