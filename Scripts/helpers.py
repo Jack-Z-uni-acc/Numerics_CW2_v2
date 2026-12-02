@@ -32,7 +32,7 @@ def staggered_step(u, h, g=10, H=1e4, dt=6, dx=2e5):
 
 def make_grid(type, L=8e6, dx=2e5):
 
-	Nx = int(np.floor(L / dx))
+	Nx = int(round(L / dx))
 	h_grid = np.arange(Nx) * dx
 
 	if type == 'colocated':
