@@ -6,19 +6,16 @@ import matplotlib.pyplot as plt
 
 ## Revolution around domain
 
-def revolution(Nx, type, initial=helpers.initial, L=8e6, g=10, H=1e4):
+def revolution(Nx, type, initial='standard', L=8e6, g=10, H=1e4, CFL=0.5):
 
 	Nx = int(Nx)
 	dx = L / Nx
 	c = np.sqrt(g * H)
 	T = L / c
 
-	CFL = 0.5
 	dt_cfl = CFL * dx / c
 	Nt = int(round(T / dt_cfl))
 	dt = T / Nt
-
-	u0_func = h0_func = lambda x: initial(x, L=L)
 
 	if type == 'colocated':
 		step = helpers.colocated_step
@@ -29,12 +26,12 @@ def revolution(Nx, type, initial=helpers.initial, L=8e6, g=10, H=1e4):
 	else:
 		raise ValueError("type must be 'colocated' or 'staggered'")
 
-	u_levels, h_levels = linear_sw.simulate(u0_func, h0_func, step=step, Nt=Nt, dt=dt, dx=dx, g=g, H=H, L=L)
+	u_levels, h_levels = linear_sw.simulate(initial=initial, step=step, Nt=Nt, dt=dt, dx=dx, g=g, H=H, L=L)
 
 	return helpers.l2_error(h_levels[0], h_levels[-1])
 
 
-def plot_revolutions(filename, type, directory='Figures/', ext='.pdf', L=8e6):
+def plot_revolutions(filename, type, initial='standard', directory='Figures/', ext='.pdf', L=8e6):
 
 	if not os.path.exists(directory):
 		os.makedirs(directory)
@@ -44,7 +41,7 @@ def plot_revolutions(filename, type, directory='Figures/', ext='.pdf', L=8e6):
 	Nx_steps = np.arange(200, 500, 20)
 	dx_steps = L / Nx_steps
 
-	errs = [np.array(revolution(int(Nx), type, L=L)) for Nx in Nx_steps]
+	errs = [np.array(revolution(int(Nx), type, initial=initial, L=L)) for Nx in Nx_steps]
 
 	if type == 'colocated':
 		dx_plot = dx_steps.copy()
@@ -67,7 +64,7 @@ def plot_revolutions(filename, type, directory='Figures/', ext='.pdf', L=8e6):
 
 	return None
 
-def compare_types(filename, directory='Figures/', ext='.pdf', L=8e6):
+def compare_types(filename, initial='standard', directory='Figures/', ext='.pdf', L=8e6):
 
 	if not os.path.exists(directory):
 		os.makedirs(directory)
@@ -77,7 +74,7 @@ def compare_types(filename, directory='Figures/', ext='.pdf', L=8e6):
 	Nx_steps = np.arange(200, 500, 20)
 	dx_steps = L / Nx_steps
 
-	colocated_errs = [np.array(revolution(int(Nx), 'colocated', L=L)) for Nx in Nx_steps]
+	colocated_errs = [np.array(revolution(int(Nx), 'colocated', initial=initial, L=L)) for Nx in Nx_steps]
 	staggered_errs_4 = [4 * np.array(revolution(int(Nx), 'staggered', L=L)) for Nx in Nx_steps]
 
 	plt.plot(dx_steps, colocated_errs, label='l2 Error on the colocated grid')
@@ -95,7 +92,28 @@ def compare_types(filename, directory='Figures/', ext='.pdf', L=8e6):
 def grid_scale():
 	return None
 
-def stability():
+def stability(filename, initial='standard', directory='Figures/', ext='.pdf'):
+
+	if not os.path.exists(directory):
+		os.makedirs(directory)
+
+	filepath = directory + filename + ext
+
+	CFL_s = np.array([0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2])
+
+	staggered_errs = [revolution(100, 'staggered', initial=initial, CFL=c) for c in CFL_s]
+	colocated_errs = [revolution(100, 'colocated', initial=initial, CFL=c) for c in CFL_s]
+
+	plt.plot(CFL_s, staggered_errs, label='Staggered grid')
+	plt.plot(CFL_s, colocated_errs, label='Colocated grid')
+	plt.title('l2 Error')
+	plt.ylabel('l2 Error')
+	plt.xlabel('Courant Number')
+	plt.grid()
+	plt.legend()
+	plt.savefig(filepath)
+	plt.clf()
+
 	return None
 
 

@@ -53,8 +53,11 @@ def initial(x, L=8e6):
 
 	return domain(x) * argument(x)
 
-def spurious_initial(x, L=8e6):
-	return None
+def spurious_initial(grid, L=8e6):
+
+	initial_vals = np.array([2 * (i % 2 == 0) - 1 for i in range(len(grid))])
+	
+	return initial_vals
 
 def l2_error(initial, final):
 
