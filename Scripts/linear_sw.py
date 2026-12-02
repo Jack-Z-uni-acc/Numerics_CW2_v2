@@ -47,8 +47,8 @@ if __name__ == '__main__':
 
 	_, colocated_h_spurious = simulate(initial='spurious')
 	_, staggered_h_spurious = simulate(initial='spurious', step=helpers.staggered_step)
-	plt.plot(colocated_grid, colocated_h[-1])
-	plt.plot(staggered_grid, staggered_h[-1])
+	plt.plot(colocated_grid, colocated_h_spurious[-1])
+	plt.plot(staggered_grid, staggered_h_spurious[-1])
 	plt.savefig('Figures/spurious_solutions.pdf')
 	plt.clf()
 
