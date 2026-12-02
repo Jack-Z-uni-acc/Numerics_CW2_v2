@@ -32,13 +32,17 @@ def staggered_step(u, h, g=10, H=1e4, dt=6, dx=2e5):
 
 def make_grid(type, L=8e6, dx=2e5):
 
-	h_grid = np.linspace(0, L, int(np.floor(L / dx)))
+	Nx = int(np.floor(L / dx))
+	h_grid = np.arange(Nx) * dx
 
 	if type == 'colocated':
-		u_grid = np.linspace(0, L, int(np.floor(L / dx)))
+		u_grid = h_grid.copy()
 
 	elif type == 'staggered':
-		u_grid = np.linspace(dx / 2, L + dx / 2, int(np.floor(L / dx)))
+		u_grid = (np.arange(Nx) + 0.5) * dx
+
+	else:
+		raise ValueError("grid_type must be 'colocated' or 'staggered'")
 
 	return u_grid, h_grid
 
