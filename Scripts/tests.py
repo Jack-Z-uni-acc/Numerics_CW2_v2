@@ -67,6 +67,37 @@ def plot_revolutions(filename, type, directory='Figures/', ext='.pdf', L=8e6):
 
 	return None
 
+def compare_types(filename, directory='Figures/', ext='.pdf', L=8e6):
+
+	if not os.path.exists(directory):
+		os.makedirs(directory)
+
+	filepath = directory + filename + ext
+
+	Nx_steps = np.arange(200, 500, 20)
+	dx_steps = L / Nx_steps
+
+	colocated_errs = [np.array(revolution(int(Nx), 'colocated', L=L)) for Nx in Nx_steps]
+	staggered_errs_4 = [4 * np.array(revolution(int(Nx), 'staggered', L=L)) for Nx in Nx_steps]
+
+	plt.plot(dx_steps, colocated_errs, label='l2 Error on the colocated grid')
+	plt.plot(dx_steps, staggered_errs_4, label='4 times l2 Error on the staggered grid')
+	plt.title('Difference in l2 Error Between Grid Types')
+	plt.xlabel('dx')
+	plt.ylabel('l2 Error')
+	plt.grid()
+	plt.legend()
+	plt.savefig(filepath)
+	plt.clf()
+
+	return None
+
+def grid_scale():
+	return None
+
+def stability():
+	return None
+
 
 
 
