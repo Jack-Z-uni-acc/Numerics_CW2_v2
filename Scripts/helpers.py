@@ -15,18 +15,18 @@ def colocated_step(u, h, g=10, H=1e4, dt=6, dx=2e5):
 
 	return h_new, u_new
 
+def u_step_staggered(u, h_new, g, dt, dx):
+	u_new = u - (g * dt) * (np.roll(h_new, -1) - h_new) / dx
+	return u_new
+
 def staggered_step(u, h, g=10, H=1e4, dt=6, dx=2e5):
 
-	def h_step(u, h, H, dt, dx):
+	def h_step_staggered(u, h, H, dt, dx):
 		h_new = h - (H * dt) * (u - np.roll(u, 1)) / dx
 		return h_new
 
-	def u_step(u, h_new, g, dt, dx):
-		u_new = u - (g * dt) * (np.roll(h_new, -1) - h_new) / dx
-		return u_new
-
-	h_new = h_step(u, h, H, dt, dx)
-	u_new = u_step(u, h_new, g, dt, dx)
+	h_new = h_step_staggered(u, h, H, dt, dx)
+	u_new = u_step_staggered(u, h_new, g, dt, dx)
 
 	return h_new, u_new
 

@@ -31,9 +31,7 @@ def simulate(initial='standard', step=helpers.colocated_step, Nt=5, dt=6, dx=2e5
 
 	return h_grid, h_levels
 
-## Implementation
-
-if __name__ == '__main__':
+def plot():
 
 	if not os.path.exists('Figures'):
 		os.makedirs('Figures')
@@ -51,6 +49,8 @@ if __name__ == '__main__':
 	plt.plot(staggered_grid, staggered_h_spurious[-1])
 	plt.savefig('Figures/spurious_solutions.pdf')
 	plt.clf()
+
+	return None
 
 
 
