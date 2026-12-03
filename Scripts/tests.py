@@ -124,6 +124,7 @@ def stability(filename, test_semi_implicit=False, initial='standard', directory=
 	plt.plot(CFL_s, colocated_errs, label='Colocated grid')
 	plt.title('l2 Error')
 	plt.ylabel('l2 Error')
+	plt.ylim([0, 10])
 	plt.xlabel('Courant Number')
 	plt.grid()
 	plt.legend()
