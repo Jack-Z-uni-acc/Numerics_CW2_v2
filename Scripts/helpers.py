@@ -62,7 +62,7 @@ def spurious_initial(grid, L=8e6):
 def l2_error(initial, final):
 
 	l2_norm = np.sum((initial - final)**2)
-	const = np.sum(final**2)
+	const = np.sum(initial**2)
 
 	return np.sqrt(l2_norm / const)
 

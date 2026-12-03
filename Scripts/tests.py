@@ -50,7 +50,7 @@ def plot_revolutions(filename, type, initial='standard', directory='Figures/', e
 
 	errs = [np.array(revolution(int(Nx), type, initial=initial, L=L)) for Nx in Nx_steps]
 
-	if type == 'colocated' or 'semi implicit':
+	if type == 'colocated' or type == 'semi implicit':
 		dx_plot = dx_steps.copy()
 		dx_type = ''
 
@@ -80,7 +80,7 @@ def compare_types(filename, test_semi_implicit=False, initial='standard', direct
 	dx_steps = L / Nx_steps
 
 	colocated_errs = [np.array(revolution(int(Nx), 'colocated', initial=initial, L=L)) for Nx in Nx_steps]
-	staggered_errs_4 = [4 * np.array(revolution(int(Nx), 'staggered', L=L)) for Nx in Nx_steps]
+	staggered_errs_4 = [4 * np.array(revolution(int(Nx), 'staggered', initial=initial, L=L)) for Nx in Nx_steps]
 
 	if test_semi_implicit:
 		semi_implicit_errs = [np.array(semi_implicit.revolution(int(Nx), initial=initial, L=L)) for Nx in Nx_steps]
