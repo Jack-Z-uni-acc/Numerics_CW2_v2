@@ -123,12 +123,11 @@ def run_solver(Nt=5, initial='standard', L=8e6, g=10, H=1e4, dt=6, dx=2e5):
 	u_grid, h_grid = helpers.make_grid('staggered', L=L, dx=dx)
 
 	# Define the smooth initial condition and evaluate it on the velocity grid.
-	u0_func = lambda x: helpers.initial(x, L=L)
-	u0 = u0_func(u_grid)
+	u0 = 0 * u_grid
 
 	# Select the standard or spurious initial height condition.
 	if initial == 'standard':
-		h0 = u0_func(h_grid)
+		h0 = helpers.initial(h_grid, L=L)
 
 	elif initial == 'spurious':
 		h0 = helpers.spurious_initial(h_grid, L=L)

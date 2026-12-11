@@ -43,12 +43,12 @@ def simulate(initial='standard', step=helpers.colocated_step, Nt=5, dt=6, dx=2e5
 		u_grid, h_grid = helpers.make_grid('staggered', L=L, dx=dx)
 
 	# Evaluate the default smooth initial condition on the velocity grid.
-	u0_func = lambda x: helpers.initial(x, L=L)
-	u_levels = [u0_func(u_grid)]
+	u_levels = [0 * u_grid]
 
 	# Select the requested initial condition for the height field.
 	if initial == 'standard':
-		h_levels = [u0_func(h_grid)]
+		h0 = helpers.initial(h_grid, L=L)
+		h_levels = [h0]
 
 	elif initial == 'spurious':
 		h0 = helpers.spurious_initial(h_grid, L=L)
