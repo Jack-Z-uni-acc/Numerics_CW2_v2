@@ -230,7 +230,7 @@ def nyquist_mode_test(filename, Nx=64, nsteps=100, directory='Figures/', ext='.p
 	# Build the grid-scale checkerboard initial condition for each scheme.
 	u_grid, h_grid = helpers.make_grid('colocated', L=L, dx=dx)
 	h0 = helpers.spurious_initial(h_grid, L=L)
-	u0 = helpers.spurious_initial(u_grid, L=L)
+	u0 = 0 * u_grid
 
 	# Integrate a scheme and record the height value at a single probe point.
 	def run(step, h0, u0, probe=0):
