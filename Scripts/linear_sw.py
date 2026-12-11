@@ -90,8 +90,10 @@ def plot():
 	staggered_grid, staggered_h = simulate(step=helpers.staggered_step)
 
 	# Plot and save the final standard-condition solutions.
-	plt.plot(colocated_grid, colocated_h[-1])
-	plt.plot(staggered_grid, staggered_h[-1])
+	plt.plot(colocated_grid, colocated_h[-1], label='Colocated grid')
+	plt.plot(staggered_grid, staggered_h[-1], label='Staggered grid')
+	plt.plot(colocated_grid, colocated_h[0], label='Initial condition')
+	plt.legend()
 	plt.savefig('Figures/standard_solutions.pdf')
 	plt.clf()
 
@@ -100,8 +102,10 @@ def plot():
 	_, staggered_h_spurious = simulate(initial='spurious', step=helpers.staggered_step)
 
 	# Plot and save the final spurious-condition solutions.
-	plt.plot(colocated_grid, colocated_h_spurious[-1])
-	plt.plot(staggered_grid, staggered_h_spurious[-1])
+	#plt.plot(colocated_grid, colocated_h_spurious[-1], label='Colocated grid')
+	plt.plot(staggered_grid, staggered_h_spurious[-1], label='Staggered grid')
+	#plt.plot(colocated_grid, colocated_h_spurious[0], label='Initial condition')
+	plt.legend()
 	plt.savefig('Figures/spurious_solutions.pdf')
 	plt.clf()
 
